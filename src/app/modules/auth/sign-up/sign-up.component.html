@@ -1,0 +1,106 @@
+<app-auth-layout
+  hero="Get started in minutes."
+  heading="Create your account"
+  subheading="Sign up to access the portal."
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5">
+    <div class="grid grid-cols-2 gap-4">
+      <label class="block">
+        <span class="text-sm font-semibold text-navy-950">First name</span>
+        <input
+          type="text"
+          formControlName="firstName"
+          autocomplete="given-name"
+          class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+        />
+      </label>
+      <label class="block">
+        <span class="text-sm font-semibold text-navy-950">Last name</span>
+        <input
+          type="text"
+          formControlName="lastName"
+          autocomplete="family-name"
+          class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+        />
+      </label>
+    </div>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-navy-950">Email</span>
+      <input
+        type="email"
+        formControlName="email"
+        placeholder="you@company.com"
+        autocomplete="email"
+        class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+      />
+    </label>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-navy-950">Phone</span>
+      <input
+        type="tel"
+        formControlName="phone"
+        placeholder="+260 977 ..."
+        autocomplete="tel"
+        class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+      />
+    </label>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-navy-950">Password</span>
+      <input
+        type="password"
+        formControlName="password"
+        autocomplete="new-password"
+        class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+      />
+      <span class="mt-1 block text-xs text-slate-500">
+        Min 10 characters with letters, numbers, and a symbol.
+      </span>
+    </label>
+
+    <label class="block">
+      <span class="text-sm font-semibold text-navy-950">Confirm password</span>
+      <input
+        type="password"
+        formControlName="confirmPassword"
+        autocomplete="new-password"
+        class="mt-2 block w-full rounded-md border border-slate-200 px-3.5 py-2.5 text-base text-navy-950 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-200 focus:outline-none"
+      />
+      @if (form.errors?.['mismatch'] && form.controls.confirmPassword.touched) {
+        <span class="mt-1 block text-xs text-brand-600">Passwords do not match.</span>
+      }
+    </label>
+
+    <label class="inline-flex items-start gap-2 text-sm text-slate-600">
+      <input
+        type="checkbox"
+        formControlName="agree"
+        class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+      />
+      <span>I agree to the
+        <a class="font-semibold text-brand-600 hover:text-brand-700" href="#">Terms &amp; Privacy Policy</a>
+      </span>
+    </label>
+
+    @if (error()) {
+      <p class="text-sm text-brand-600">{{ error() }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="form.invalid || loading()"
+      class="w-full rounded-md bg-brand-600 px-4 py-3 text-base font-semibold text-white shadow-sm hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ loading() ? 'Creating account…' : 'Create account' }}
+    </button>
+
+    <p class="text-center text-sm text-slate-500">
+      Already have an account?
+      <a routerLink="/sign-in" class="ml-1 font-semibold text-brand-600 hover:text-brand-700">
+        Sign in
+      </a>
+    </p>
+  </form>
+</app-auth-layout>

@@ -1,0 +1,34 @@
+<div class="min-h-screen grid lg:grid-cols-2 bg-white">
+  <aside
+    class="hidden lg:flex flex-col justify-between p-12 bg-navy-950 text-white"
+  >
+    <a routerLink="/" class="inline-flex items-center" aria-label="Home">
+      <img
+        src="assets/brand/logo-horizontal-on-dark.png"
+        alt=""
+        class="h-12 w-auto select-none"
+      />
+    </a>
+
+    <h2 class="text-3xl font-bold leading-tight whitespace-pre-line">
+      {{ hero }}
+    </h2>
+
+    <div>
+      <p class="text-sm font-medium text-slate-300">Admin Portal</p>
+      <span class="mt-3 block w-16 h-1 rounded-sm bg-brand-600"></span>
+    </div>
+  </aside>
+
+  <main class="flex items-center justify-center px-6 py-12">
+    <div class="w-full max-w-md">
+      <h1 class="text-3xl font-bold text-navy-950">{{ heading }}</h1>
+      @if (subheading) {
+        <p class="mt-2 text-base text-slate-500">{{ subheading }}</p>
+      }
+      <div class="mt-8">
+        <ng-content />
+      </div>
+    </div>
+  </main>
+</div>
